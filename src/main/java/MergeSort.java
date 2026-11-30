@@ -1,14 +1,14 @@
 public class MergeSort {
-    public static void mergeSort(int[] ary, int left, int right) {
+    public static void sort(int[] ary, int left, int right) {
         if (right - left <= 1) {
             return;
         }
         // 中央を計算
         int mid = left + (right - left) / 2;
         // 前半部分を再帰的にソート
-        mergeSort(ary, left, mid);
+        sort(ary, left, mid);
         // 後半部分を再帰的にソート
-        mergeSort(ary, mid, right);
+        sort(ary, mid, right);
         merge(ary, left, mid, right);
     }
 
