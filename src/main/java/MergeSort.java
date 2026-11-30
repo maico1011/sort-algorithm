@@ -26,7 +26,9 @@ public class MergeSort {
         System.arraycopy(ary, mid, aryRight, 0, rightLength);
 
         // マージ用のインデックス
-        int i=0, j=0, k = left;
+        int i = 0;
+        int j = 0;
+        int k = left;
 
         // マージ
         while(i < leftLength && j < rightLength) {
