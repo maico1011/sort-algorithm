@@ -17,7 +17,7 @@
 ### 1. リポジトリをクローン
 
 ```bash
-gh repo clone maico1011/sort-algorithm
+git clone https://github.com/maico1011/sort-algorithm.git
 cd sort-algorithm
 ```
 
