@@ -1,18 +1,15 @@
 public class QuickSort {
     public static void sort(int[] ary, int left, int right) {
-        if (right <= left) {
-            return;
-        }
 
         int leftPoint = left;
         int rightPoint = right;
         int pivot = ary[leftPoint + (rightPoint - leftPoint) / 2];
 
         do {
-            while (pivot > ary[leftPoint]){
+            while (ary[leftPoint] < pivot ){
                 leftPoint++;
             }
-            while (ary[rightPoint] > pivot) {
+            while (pivot < ary[rightPoint]) {
                 rightPoint--;
             }
             if (leftPoint <= rightPoint) {
