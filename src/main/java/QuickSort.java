@@ -3,6 +3,7 @@ public class QuickSort {
 
         int leftPoint = left;
         int rightPoint = right;
+        // 基準点の割り出し（中央の値を利用）
         int pivot = ary[leftPoint + (rightPoint - leftPoint) / 2];
 
         do {

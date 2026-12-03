@@ -13,11 +13,9 @@ public class MergeSort {
     }
 
     private static void merge(int[] ary, int left, int mid, int right) {
-        // 左と右の部分配列のサイズ
         int leftLength = mid - left;
         int rightLength = right - mid;
 
-        // 一時配列を作成
         int[] aryLeft = new int[leftLength];
         int[] aryRight = new int[rightLength];
 
@@ -30,7 +28,6 @@ public class MergeSort {
         int j = 0;
         int k = left;
 
-        // マージ
         while(i < leftLength && j < rightLength) {
             if(aryLeft[i] <= aryRight[j]) {
                 ary[k++] = aryLeft[i++];
