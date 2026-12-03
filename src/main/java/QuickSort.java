@@ -1,6 +1,10 @@
 public class QuickSort {
     public static void sort(int[] ary, int left, int right) {
 
+        if (right <= left) {
+            return;
+        }
+
         int leftPoint = left;
         int rightPoint = right;
         // 基準点の割り出し（中央の値を利用）
