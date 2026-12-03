@@ -1,15 +1,43 @@
-//TIP コードを<b>実行</b>するには、<shortcut actionId="Run"/> を押すか
-// ガターの <icon src="AllIcons.Actions.Execute"/> アイコンをクリックします。
+import java.io.File;
+import java.util.Arrays;
+
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP ハイライトされたテキストにキャレットがある状態で <shortcut actionId="ShowIntentionActions"/> を押すと
-        // IntelliJ IDEA によるその修正案を確認できます。
-        System.out.printf("Hello and welcome!");
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            // jsonファイルから配列を読み込み
+            int[] ary = mapper.readValue(new File("array.json"), int[].class);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP <shortcut actionId="Debug"/> を押してコードのデバッグを開始します。<icon src="AllIcons.Debugger.Db_set_breakpoint"/> ブレークポイントを 1 つ設定しましたが、
-            // <shortcut actionId="ToggleLineBreakpoint"/> を押すといつでも他のブレークポイントを追加できます。
-            System.out.println("i = " + i);
+            int[] mergeAry = Arrays.copyOf(ary, ary.length);
+            int[] quickAry = Arrays.copyOf(ary, ary.length);
+
+            int left = 0;
+            int right = mergeAry.length;
+
+            System.out.println("ソート前の配列");
+            System.out.println(Arrays.toString(mergeAry));
+
+            double mergeSortStart = System.nanoTime();
+            MergeSort.sort(mergeAry, left, right);
+            double mergeSortEnd = System.nanoTime();
+
+            System.out.println("マージソート実行結果");
+            System.out.println(Arrays.toString(mergeAry));
+            System.out.println("処理時間：" + (mergeSortEnd - mergeSortStart) + " ns");
+
+            double quickSortStart = System.nanoTime();
+            QuickSort.sort(quickAry, left, right - 1);
+            double quickSortEnd = System.nanoTime();
+
+            System.out.println("クイックソート実行結果");
+            System.out.println(Arrays.toString(quickAry));
+            System.out.println("処理時間：" + (quickSortEnd - quickSortStart) + " ns");
+
+        } catch (JacksonException e) {
+            System.out.println("エラー: ファイルの読み込みに失敗しました");
         }
     }
 }
